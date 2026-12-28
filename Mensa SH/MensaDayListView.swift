@@ -7,14 +7,22 @@ struct MensaDayListView: View {
 
     var body: some View {
         ScrollView {
-            LazyVStack(alignment: .leading, spacing: 12) {
-                ForEach(mensaDays, id: \.date) { day in
-                    Section(header: Text(day.date)) {
-                        MealListView(meals: day.meals)
+            if mensaDays.isEmpty {
+                Text("Keine Gerichte wurden gefunden")
+                    .padding(10)
+                    .foregroundStyle(.gray)
+            }
+            else {
+                LazyVStack(alignment: .leading, spacing: 12) {
+                    ForEach(mensaDays, id: \.date) { day in
+                        Section(header: Text(day.date)) {
+                            MealListView(meals: day.meals)
+                        }
                     }
                 }
+                
+                .padding(20)
             }
-            .padding(20)
         }
         .task(id: city) {
             mensaDays = []
